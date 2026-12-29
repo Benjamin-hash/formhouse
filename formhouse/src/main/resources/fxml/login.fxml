@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.formhouse.controller.LoginController"
+      alignment="CENTER"
+      styleClass="login-root">
+
+    <VBox spacing="16" alignment="CENTER_LEFT" styleClass="login-card" maxWidth="380">
+        <padding>
+            <Insets top="36" right="36" bottom="36" left="36"/>
+        </padding>
+
+        <Label text="Formhouse" styleClass="brand-title"/>
+        <Label fx:id="schoolNameLabel" text="School" styleClass="brand-sub"/>
+        <Label text="Primary &amp; JHS desk" styleClass="muted"/>
+
+        <VBox spacing="6">
+            <Label text="Username"/>
+            <TextField fx:id="usernameField" promptText="admin"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Password"/>
+            <PasswordField fx:id="passwordField" promptText="••••••••"
+                           onAction="#handleLogin"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" styleClass="error-text"/>
+
+        <Button text="Sign in" onAction="#handleLogin" maxWidth="Infinity"
+                styleClass="primary-btn" defaultButton="true"/>
+
+        <Label text="Demo: admin / admin123" styleClass="muted"/>
+    </VBox>
+</HBox>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.formhouse.controller.AttendanceController"
+      spacing="14">
+
+    <Label text="Attendance" styleClass="page-title"/>
+    <Label text="Mark the class roll for one date. Double-click Status to change." styleClass="muted"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Class"/>
+        <ChoiceBox fx:id="classChoice" prefWidth="180"/>
+        <Label text="Date"/>
+        <DatePicker fx:id="datePicker"/>
+        <Button text="Save marks" onAction="#handleSave" styleClass="primary-btn"/>
+        <Label fx:id="msgLabel" styleClass="muted"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="data-table" editable="true">
+        <columns>
+            <TableColumn fx:id="colNo" text="Admission no." prefWidth="120"/>
+            <TableColumn fx:id="colName" text="Student" prefWidth="220"/>
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="140"/>
+        </columns>
+    </TableView>
+</VBox>

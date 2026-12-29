@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.formhouse.controller.FeeController"
+      spacing="14">
+
+    <Label text="Fees" styleClass="page-title"/>
+    <Label text="Generate term bills from fee structures, then record payments."
+           styleClass="muted"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Term"/>
+        <ChoiceBox fx:id="termChoice" prefWidth="70"/>
+        <Button text="Generate bills" onAction="#handleGenerate" styleClass="primary-btn"/>
+        <Button text="Record payment" onAction="#handlePayment" styleClass="primary-btn"/>
+        <Label fx:id="msgLabel" styleClass="muted"/>
+    </HBox>
+
+    <Label fx:id="unpaidLabel" styleClass="stat-value"/>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colName" text="Student" prefWidth="180"/>
+            <TableColumn fx:id="colClass" text="Class" prefWidth="120"/>
+            <TableColumn fx:id="colDue" text="Due (GHS)" prefWidth="110"/>
+            <TableColumn fx:id="colPaid" text="Paid (GHS)" prefWidth="110"/>
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

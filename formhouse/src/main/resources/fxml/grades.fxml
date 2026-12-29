@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.formhouse.controller.GradeController"
+      spacing="14">
+
+    <Label text="Grades" styleClass="page-title"/>
+    <Label text="Class score out of 30, exam out of 70. Total is calculated automatically."
+           styleClass="muted"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Class"/>
+        <ChoiceBox fx:id="classChoice" prefWidth="160"/>
+        <Label text="Subject"/>
+        <ChoiceBox fx:id="subjectChoice" prefWidth="180"/>
+        <Label text="Term"/>
+        <ChoiceBox fx:id="termChoice" prefWidth="70"/>
+        <Button text="Save grades" onAction="#handleSave" styleClass="primary-btn"/>
+        <Label fx:id="msgLabel" styleClass="muted"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="data-table" editable="true">
+        <columns>
+            <TableColumn fx:id="colName" text="Student" prefWidth="200"/>
+            <TableColumn fx:id="colClass" text="Class /30" prefWidth="100"/>
+            <TableColumn fx:id="colExam" text="Exam /70" prefWidth="100"/>
+            <TableColumn fx:id="colTotal" text="Total /100" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>
